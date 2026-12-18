@@ -1,0 +1,33 @@
+replicaCount: 2
+
+image:
+  repository: docker.io/nginxinc/nginx-unprivileged
+  tag: "1.27.3-alpine"
+  pullPolicy: IfNotPresent
+
+# Unprivileged nginx cannot bind below 1024.
+containerPort: 8080
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi
+
+networkPolicy:
+  enabled: true
+  # Namespaces (by kubernetes.io/metadata.name) allowed to reach the pods.
+  ingressNamespaces:
+    - ingress-nginx
+  # Where cluster DNS runs; egress on port 53 is only opened towards it.
+  dns:
+    namespace: kube-system
+    podLabels:
+      k8s-app: kube-dns
+  # Extra egress, e.g. an upstream API. Empty keeps the pods fully contained.
+  egress: []

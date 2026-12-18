@@ -1,0 +1,6 @@
+apiVersion: v2
+name: netpol-web
+description: Static page served by nginx, isolated by a default-deny NetworkPolicy
+type: application
+version: 0.1.0
+appVersion: "1.27.3"
