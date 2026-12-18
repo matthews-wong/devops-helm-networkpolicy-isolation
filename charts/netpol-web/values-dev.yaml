@@ -1,0 +1,6 @@
+replicaCount: 1
+
+networkPolicy:
+  ingressNamespaces:
+    - ingress-nginx
+    - dev-tools
