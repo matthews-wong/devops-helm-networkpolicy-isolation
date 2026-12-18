@@ -12,16 +12,20 @@ spec:
   policyTypes:
     - Ingress
     - Egress
+  # An empty ingressNamespaces list drops the ingress rule: an empty `from`
+  # would match every source.
+  {{- with .Values.networkPolicy.ingressNamespaces }}
   ingress:
     - from:
-        {{- range .Values.networkPolicy.ingressNamespaces }}
+        {{- range . }}
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: {{ . | quote }}
         {{- end }}
       ports:
-        - port: {{ .Values.containerPort }}
+        - port: {{ $.Values.containerPort }}
           protocol: TCP
+  {{- end }}
   egress:
     - to:
         - namespaceSelector:
