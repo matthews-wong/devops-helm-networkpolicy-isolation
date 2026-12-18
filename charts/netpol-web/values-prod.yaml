@@ -1,0 +1,11 @@
+replicaCount: 3
+
+networkPolicy:
+  ingressNamespaces:
+    - ingress-nginx
+  egress:
+    # Example upstream: an internal API reachable over TLS only.
+    - cidr: 10.20.0.0/24
+      ports:
+        - port: 443
+          protocol: TCP
